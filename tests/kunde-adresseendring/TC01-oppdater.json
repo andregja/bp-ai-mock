@@ -1,0 +1,6 @@
+{
+  "id": "TC01", "beskrivelse": "Adresse oppdateres og bekreftelse sendes",
+  "prosess": "Kunde - Adresseendring",
+  "saksdata": {"Kundenr": "TEST-55", "Ny adresse": "Testveien 1, 0001 Oslo", "E-post": "test@example.invalid"},
+  "forventet": {"status": "Completed", "kall": ["CRM - Kunde.Oppdater adresse", "Outlook - E-post.Send e-post"]}
+}

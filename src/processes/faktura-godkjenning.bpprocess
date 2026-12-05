@@ -1,0 +1,311 @@
+<process bpversion="7.4.0.11512" byrefcollection="true" name="Faktura - Godkjenning" narrative="Henter fakturaer fra arbeidskø, sjekker beløp og godkjenner i SAP eller sender til manuell godkjenning." preferredid="a2648721-c7dc-5aa1-8be2-1f27a6ac0664" version="1.0">
+  <preconditions />
+  <endpoint narrative="" />
+  <subsheet published="False" subsheetid="39183d50-374e-543f-bd52-39eb3e60d539" type="Normal">
+    <name>Behandle faktura</name>
+  </subsheet>
+  <stage name="Start" stageid="cbce96ea-ff00-52f1-8856-841cdc8f0deb" type="Start">
+    <narrative />
+    <displayx>15</displayx>
+    <displayy>-105</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <onsuccess>429e875d-b4f5-58ea-aadb-c9192e219713</onsuccess>
+  </stage>
+  <stage name="Hent neste sak" stageid="429e875d-b4f5-58ea-aadb-c9192e219713" type="Action">
+    <narrative />
+    <displayx>15</displayx>
+    <displayy>-45</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <inputs>
+      <input expr="[Kønavn]" name="Queue Name" type="text" />
+    </inputs>
+    <outputs>
+      <output name="Item Found" stage="Sak funnet" type="flag" />
+      <output name="Item ID" stage="Sak ID" type="text" />
+      <output name="Data" stage="Saksdata" type="collection" />
+    </outputs>
+    <resource action="Get Next Item" object="Work Queues" />
+    <onsuccess>54659cc8-7a4d-5246-afee-66796c884919</onsuccess>
+  </stage>
+  <stage name="Sak funnet?" stageid="54659cc8-7a4d-5246-afee-66796c884919" type="Decision">
+    <narrative />
+    <displayx>15</displayx>
+    <displayy>15</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <decision expression="[Sak funnet]" />
+    <ontrue>2ed00589-1c05-5d5a-8a9f-0ce0f4936dce</ontrue>
+    <onfalse>3042e13b-f8b5-5ca5-9e15-96c83110e35f</onfalse>
+  </stage>
+  <stage name="Behandle faktura" stageid="2ed00589-1c05-5d5a-8a9f-0ce0f4936dce" type="SubSheet">
+    <narrative />
+    <displayx>15</displayx>
+    <displayy>75</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <processid>39183d50-374e-543f-bd52-39eb3e60d539</processid>
+    <onsuccess>fe0f64f5-f0bd-5d4d-b567-d5748b1e181d</onsuccess>
+  </stage>
+  <stage name="Merk fullført" stageid="fe0f64f5-f0bd-5d4d-b567-d5748b1e181d" type="Action">
+    <narrative />
+    <displayx>15</displayx>
+    <displayy>135</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <inputs>
+      <input expr="[Sak ID]" name="Item ID" type="text" />
+    </inputs>
+    <outputs />
+    <resource action="Mark Completed" object="Work Queues" />
+    <onsuccess>429e875d-b4f5-58ea-aadb-c9192e219713</onsuccess>
+  </stage>
+  <stage name="Slutt" stageid="3042e13b-f8b5-5ca5-9e15-96c83110e35f" type="End">
+    <narrative />
+    <displayx>135</displayx>
+    <displayy>15</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+  </stage>
+  <stage name="Feil i sak" stageid="4e8bea58-38df-55e5-859c-993ddbe39b3c" type="Recover">
+    <narrative />
+    <displayx>255</displayx>
+    <displayy>75</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <onsuccess>8f42039f-ad4a-5a64-a1c9-8f18160080a2</onsuccess>
+  </stage>
+  <stage name="Fortsett" stageid="8f42039f-ad4a-5a64-a1c9-8f18160080a2" type="Resume">
+    <narrative />
+    <displayx>255</displayx>
+    <displayy>135</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <onsuccess>b0db0cfe-7dd1-5ef6-8422-5f7bc83466d0</onsuccess>
+  </stage>
+  <stage name="Merk unntak" stageid="b0db0cfe-7dd1-5ef6-8422-5f7bc83466d0" type="Action">
+    <narrative />
+    <displayx>255</displayx>
+    <displayy>195</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <inputs>
+      <input expr="[Sak ID]" name="Item ID" type="text" />
+      <input expr="ExceptionDetail()" name="Exception Reason" type="text" />
+    </inputs>
+    <outputs />
+    <resource action="Mark Exception" object="Work Queues" />
+    <onsuccess>429e875d-b4f5-58ea-aadb-c9192e219713</onsuccess>
+  </stage>
+  <stage name="Kønavn" stageid="4651bde6-0798-584d-890b-a221f94c2c78" type="Data">
+    <loginhibit onsuccess="true" />
+    <narrative />
+    <displayx>-150</displayx>
+    <displayy>-105</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <datatype>text</datatype>
+    <initialvalue xml:space="preserve">Faktura Godkjenning</initialvalue>
+    <private />
+    <alwaysinit />
+  </stage>
+  <stage name="Sak funnet" stageid="ee23a2c3-55dc-54cc-bf7d-66e7f8d77e74" type="Data">
+    <loginhibit onsuccess="true" />
+    <narrative />
+    <displayx>-150</displayx>
+    <displayy>-45</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <datatype>flag</datatype>
+    <initialvalue xml:space="preserve">False</initialvalue>
+    <private />
+    <alwaysinit />
+  </stage>
+  <stage name="Sak ID" stageid="0cd784be-bc7d-51d9-9ad2-1ff9cfb7ea8d" type="Data">
+    <loginhibit onsuccess="true" />
+    <narrative />
+    <displayx>-150</displayx>
+    <displayy>15</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <datatype>text</datatype>
+    <initialvalue />
+    <private />
+    <alwaysinit />
+  </stage>
+  <stage name="Saksdata" stageid="18136c00-f493-59e4-aab5-7e7da33a063c" type="Collection">
+    <loginhibit onsuccess="true" />
+    <narrative />
+    <displayx>-150</displayx>
+    <displayy>75</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <datatype>collection</datatype>
+    <collectioninfo>
+      <field name="Fakturanr" type="text" />
+      <field name="Leverandørnr" type="text" />
+      <field name="Beløp" type="number" />
+    </collectioninfo>
+    <private />
+    <alwaysinit />
+  </stage>
+  <stage name="Start" stageid="35189d3f-8742-5e80-81e5-e3a7ae868a50" type="Start">
+    <subsheetid>39183d50-374e-543f-bd52-39eb3e60d539</subsheetid>
+    <narrative />
+    <displayx>15</displayx>
+    <displayy>-105</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <onsuccess>6d7b6841-d43a-510a-85a5-14ee291562ac</onsuccess>
+  </stage>
+  <stage name="Les beløp" stageid="6d7b6841-d43a-510a-85a5-14ee291562ac" type="Calculation">
+    <subsheetid>39183d50-374e-543f-bd52-39eb3e60d539</subsheetid>
+    <narrative />
+    <displayx>15</displayx>
+    <displayy>-45</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <calculation expression="[Saksdata.Beløp]" stage="Beløp" />
+    <onsuccess>6f3b4ac4-5c32-56bd-ae7d-5644e62dcade</onsuccess>
+  </stage>
+  <stage name="Hent leverandørstatus" stageid="6f3b4ac4-5c32-56bd-ae7d-5644e62dcade" type="Action">
+    <subsheetid>39183d50-374e-543f-bd52-39eb3e60d539</subsheetid>
+    <narrative />
+    <displayx>15</displayx>
+    <displayy>15</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <inputs>
+      <input expr="[Saksdata.Leverandørnr]" name="Leverandørnr" type="text" />
+    </inputs>
+    <outputs>
+      <output name="Status" stage="Leverandørstatus" type="text" />
+    </outputs>
+    <resource action="Hent status" object="SAP - Leverandør" />
+    <onsuccess>c2566796-27db-59d8-b217-1ae8b98bc296</onsuccess>
+  </stage>
+  <stage name="Over grense?" stageid="c2566796-27db-59d8-b217-1ae8b98bc296" type="Decision">
+    <subsheetid>39183d50-374e-543f-bd52-39eb3e60d539</subsheetid>
+    <narrative />
+    <displayx>15</displayx>
+    <displayy>75</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <decision expression="[Beløp] &gt; [Grense manuell godkjenning]" />
+    <ontrue>ddc84879-00cc-5f1c-bf71-b24ff5283233</ontrue>
+    <onfalse>372d56fa-caed-5d9d-a91a-20de790bbad4</onfalse>
+  </stage>
+  <stage name="Send til manuell godkjenning" stageid="ddc84879-00cc-5f1c-bf71-b24ff5283233" type="Action">
+    <subsheetid>39183d50-374e-543f-bd52-39eb3e60d539</subsheetid>
+    <narrative />
+    <displayx>135</displayx>
+    <displayy>135</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <inputs>
+      <input expr="[Godkjenner e-post]" name="Til" type="text" />
+      <input expr="&quot;Faktura &quot; &amp; [Saksdata.Fakturanr] &amp; &quot; krever manuell godkjenning&quot;" name="Emne" type="text" />
+    </inputs>
+    <outputs />
+    <resource action="Send e-post" object="Outlook - E-post" />
+    <onsuccess>944624a8-d8a2-5255-89c5-c578db5d3cef</onsuccess>
+  </stage>
+  <stage name="Godkjenn i SAP" stageid="372d56fa-caed-5d9d-a91a-20de790bbad4" type="Action">
+    <subsheetid>39183d50-374e-543f-bd52-39eb3e60d539</subsheetid>
+    <narrative />
+    <displayx>15</displayx>
+    <displayy>135</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <inputs>
+      <input expr="[Saksdata.Fakturanr]" name="Fakturanr" type="text" />
+    </inputs>
+    <outputs />
+    <resource action="Godkjenn faktura" object="SAP - Faktura" />
+    <onsuccess>944624a8-d8a2-5255-89c5-c578db5d3cef</onsuccess>
+  </stage>
+  <stage name="Slutt" stageid="944624a8-d8a2-5255-89c5-c578db5d3cef" type="End">
+    <subsheetid>39183d50-374e-543f-bd52-39eb3e60d539</subsheetid>
+    <narrative />
+    <displayx>15</displayx>
+    <displayy>195</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+  </stage>
+  <stage name="Beløp" stageid="53d44cfb-ef3e-5104-95e9-ea4e991eb3c2" type="Data">
+    <subsheetid>39183d50-374e-543f-bd52-39eb3e60d539</subsheetid>
+    <loginhibit onsuccess="true" />
+    <narrative />
+    <displayx>-150</displayx>
+    <displayy>-45</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <datatype>number</datatype>
+    <initialvalue />
+    <private />
+    <alwaysinit />
+  </stage>
+  <stage name="Leverandørstatus" stageid="6171affe-7f10-56bb-abb5-b3bbd0a9d168" type="Data">
+    <subsheetid>39183d50-374e-543f-bd52-39eb3e60d539</subsheetid>
+    <loginhibit onsuccess="true" />
+    <narrative />
+    <displayx>-150</displayx>
+    <displayy>15</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <datatype>text</datatype>
+    <initialvalue />
+    <private />
+    <alwaysinit />
+  </stage>
+  <stage name="Grense manuell godkjenning" stageid="8e140a37-2763-5181-8666-ef93eddc9b2a" type="Data">
+    <subsheetid>39183d50-374e-543f-bd52-39eb3e60d539</subsheetid>
+    <loginhibit onsuccess="true" />
+    <narrative />
+    <displayx>-150</displayx>
+    <displayy>75</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <datatype>number</datatype>
+    <initialvalue xml:space="preserve">50000</initialvalue>
+    <private />
+    <alwaysinit />
+  </stage>
+  <stage name="Godkjenner e-post" stageid="0ede9b7a-5d37-572e-bcd0-2d2e2e1b9a7c" type="Data">
+    <subsheetid>39183d50-374e-543f-bd52-39eb3e60d539</subsheetid>
+    <loginhibit onsuccess="true" />
+    <narrative />
+    <displayx>-150</displayx>
+    <displayy>135</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <datatype>text</datatype>
+    <initialvalue xml:space="preserve">faktura-godkjenning@firma.no</initialvalue>
+    <exposure>Environment</exposure>
+  </stage>
+</process>

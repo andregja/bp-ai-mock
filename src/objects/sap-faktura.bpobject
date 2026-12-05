@@ -1,0 +1,157 @@
+<process bpversion="7.4.0.11512" byrefcollection="true" name="SAP - Faktura" narrative="Fakturahandlinger i SAP GUI." preferredid="ee8d723a-472a-5723-9165-9f1a43aef470" runmode="Exclusive" type="object" version="1.0">
+  <preconditions />
+  <endpoint narrative="" />
+  <appdef>
+    <apptypeinfo>
+      <id>Win32Launch</id>
+      <parameters>
+        <parameter>
+          <name>Path</name>
+          <value>C:\Program Files\SAP\saplogon.exe</value>
+        </parameter>
+      </parameters>
+    </apptypeinfo>
+    <element name="Fakturanr felt">
+      <id>2c1aab9d-8f51-56e0-bc02-d31bd8485e7c</id>
+      <type>Edit</type>
+      <basetype>Edit</basetype>
+      <datatype>text</datatype>
+      <diagnose>False</diagnose>
+      <attributes>
+        <attribute inuse="True" name="WindowText">
+          <ProcessValue datatype="text" value="Fakturanr felt" />
+        </attribute>
+        <attribute inuse="True" name="ClassName">
+          <ProcessValue datatype="text" value="Edit" />
+        </attribute>
+      </attributes>
+    </element>
+    <element name="Godkjenn knapp">
+      <id>35f323fb-f5a5-5283-bbfa-f634651760e9</id>
+      <type>Edit</type>
+      <basetype>Edit</basetype>
+      <datatype>text</datatype>
+      <diagnose>False</diagnose>
+      <attributes>
+        <attribute inuse="True" name="WindowText">
+          <ProcessValue datatype="text" value="Godkjenn knapp" />
+        </attribute>
+        <attribute inuse="True" name="ClassName">
+          <ProcessValue datatype="text" value="Edit" />
+        </attribute>
+      </attributes>
+    </element>
+  </appdef>
+  <subsheet published="False" subsheetid="81c74da9-73d4-5da8-8883-dc302603c81a" type="CleanUp">
+    <name>Clean Up</name>
+  </subsheet>
+  <subsheet published="True" subsheetid="2fd17770-5bca-5630-8e6d-fd74c31ef760" type="Normal">
+    <name>Godkjenn faktura</name>
+  </subsheet>
+  <stage name="Start" stageid="1732fb2d-ca8e-5c47-9449-4c003b620663" type="Start">
+    <narrative />
+    <displayx>15</displayx>
+    <displayy>-105</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <onsuccess>0254a932-5b8f-528e-a6a6-378ce587553b</onsuccess>
+  </stage>
+  <stage name="Slutt" stageid="0254a932-5b8f-528e-a6a6-378ce587553b" type="End">
+    <narrative />
+    <displayx>15</displayx>
+    <displayy>90</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+  </stage>
+  <stage name="Start" stageid="db5d84a8-c31a-5a18-b75d-adacb037b401" type="Start">
+    <subsheetid>81c74da9-73d4-5da8-8883-dc302603c81a</subsheetid>
+    <narrative />
+    <displayx>15</displayx>
+    <displayy>-105</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <onsuccess>2a6d8206-9eb5-5531-b32c-34f82ab09940</onsuccess>
+  </stage>
+  <stage name="Slutt" stageid="2a6d8206-9eb5-5531-b32c-34f82ab09940" type="End">
+    <subsheetid>81c74da9-73d4-5da8-8883-dc302603c81a</subsheetid>
+    <narrative />
+    <displayx>15</displayx>
+    <displayy>90</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+  </stage>
+  <stage name="Start" stageid="64c0296a-e139-50de-9e11-d730aa63f18d" type="Start">
+    <subsheetid>2fd17770-5bca-5630-8e6d-fd74c31ef760</subsheetid>
+    <narrative />
+    <displayx>15</displayx>
+    <displayy>-105</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <inputs>
+      <input name="Fakturanr" stage="Fakturanr" type="text" />
+    </inputs>
+    <onsuccess>1a5ad780-4588-500b-9093-4794b46c9a97</onsuccess>
+  </stage>
+  <stage name="Write Fakturanr felt" stageid="1a5ad780-4588-500b-9093-4794b46c9a97" type="Write">
+    <subsheetid>2fd17770-5bca-5630-8e6d-fd74c31ef760</subsheetid>
+    <narrative />
+    <displayx>15</displayx>
+    <displayy>-45</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <steps>
+      <step expr="[Fakturanr]">
+        <element id="2c1aab9d-8f51-56e0-bc02-d31bd8485e7c" />
+      </step>
+    </steps>
+    <onsuccess>e4d2b276-f876-5ae0-a7c6-23e4274aff25</onsuccess>
+  </stage>
+  <stage name="Navigate Godkjenn knapp" stageid="e4d2b276-f876-5ae0-a7c6-23e4274aff25" type="Navigate">
+    <subsheetid>2fd17770-5bca-5630-8e6d-fd74c31ef760</subsheetid>
+    <narrative />
+    <displayx>15</displayx>
+    <displayy>15</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <steps>
+      <step>
+        <element id="35f323fb-f5a5-5283-bbfa-f634651760e9" />
+        <action>
+          <id>Press</id>
+        </action>
+      </step>
+    </steps>
+    <onsuccess>f39c7b23-fe2e-5210-a37d-68b42668ce92</onsuccess>
+  </stage>
+  <stage name="Slutt" stageid="f39c7b23-fe2e-5210-a37d-68b42668ce92" type="End">
+    <subsheetid>2fd17770-5bca-5630-8e6d-fd74c31ef760</subsheetid>
+    <narrative />
+    <displayx>15</displayx>
+    <displayy>210</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <outputs />
+  </stage>
+  <stage name="Fakturanr" stageid="ae2da91b-7ac9-5ae6-a722-5b8b77f01b86" type="Data">
+    <subsheetid>2fd17770-5bca-5630-8e6d-fd74c31ef760</subsheetid>
+    <loginhibit onsuccess="true" />
+    <narrative />
+    <displayx>-150</displayx>
+    <displayy>-105</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <datatype>text</datatype>
+    <initialvalue />
+    <private />
+    <alwaysinit />
+  </stage>
+</process>

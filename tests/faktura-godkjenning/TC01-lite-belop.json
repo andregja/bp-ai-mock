@@ -1,0 +1,7 @@
+{
+  "id": "TC01", "beskrivelse": "Lite beløp godkjennes automatisk i SAP",
+  "prosess": "Faktura - Godkjenning",
+  "saksdata": {"Fakturanr": "TEST-1001", "Leverandørnr": "900001", "Beløp": 20000},
+  "stubs": {"SAP - Leverandør.Hent status": {"Status": "Aktiv"}},
+  "forventet": {"status": "Completed", "kall": ["SAP - Faktura.Godkjenn faktura"], "ikke_kall": ["Outlook - E-post.Send e-post"]}
+}

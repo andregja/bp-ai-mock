@@ -1,0 +1,3 @@
+*.bpprocess text eol=lf diff=xml
+*.bpobject  text eol=lf diff=xml
+docs/**     linguist-generated=true
