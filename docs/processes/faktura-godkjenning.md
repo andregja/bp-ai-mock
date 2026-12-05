@@ -21,7 +21,7 @@
 | Saksdata | Main Page | collection |  | Lokal |
 | Beløp | Behandle faktura | number |  | Lokal |
 | Leverandørstatus | Behandle faktura | text |  | Lokal |
-| Grense manuell godkjenning | Behandle faktura | number | `50000` | Lokal |
+| Grense manuell godkjenning | Behandle faktura | number | `75000` | Lokal |
 | Godkjenner e-post | Behandle faktura | text | `faktura-godkjenning@firma.no` | **Miljøvariabel** |
 
 ## Avhengigheter
@@ -80,7 +80,7 @@ flowchart TD
 1. **[Start] Start**
 2. **[Calculation] Les beløp** — `[Beløp] = [Saksdata.Beløp]`
 3. **[Action] Hent leverandørstatus** — `SAP - Leverandør` → **Hent status**(Leverandørnr=[Saksdata.Leverandørnr]) ⇒ Status→[Leverandørstatus]
-4. **[Decision] Over grense?** — Beslutning: `[Beløp] > [Grense manuell godkjenning]`
+4. **[Decision] Over grense?** — Beslutning: `[Beløp] >= [Grense manuell godkjenning]`
    - Ja:
       5. **[Action] Send til manuell godkjenning** — `Outlook - E-post` → **Send e-post**(Til=[Godkjenner e-post], Emne="Faktura " & [Saksdata.Fakturanr] & " krever manuell godkjenning")
       6. **[End] Slutt**

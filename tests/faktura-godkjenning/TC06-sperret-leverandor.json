@@ -1,0 +1,6 @@
+{
+  "id": "TC06", "beskrivelse": "CR-0042: sperret leverandør går alltid til manuell",
+  "prosess": "Faktura - Godkjenning",
+  "saksdata": {"Fakturanr": "TEST-1006", "Leverandørnr": "900666", "Beløp": 10000},
+  "stubs": {"SAP - Leverandør.Hent status": {"Status": "Sperret"}}, "forventet": {"status": "Completed", "kall": ["Outlook - E-post.Send e-post"], "ikke_kall": ["SAP - Faktura.Godkjenn faktura"]}
+}
