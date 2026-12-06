@@ -1,0 +1,6 @@
+{
+  "id": "TC07", "beskrivelse": "CR-0042: midlertidig sperret leverandør går også til manuell",
+  "prosess": "Faktura - Godkjenning",
+  "saksdata": {"Fakturanr": "TEST-1007", "Leverandørnr": "900667", "Beløp": 10000},
+  "stubs": {"SAP - Leverandør.Hent status": {"Status": "Midlertidig sperret"}}, "forventet": {"status": "Completed", "kall": ["Outlook - E-post.Send e-post"], "ikke_kall": ["SAP - Faktura.Godkjenn faktura"]}
+}

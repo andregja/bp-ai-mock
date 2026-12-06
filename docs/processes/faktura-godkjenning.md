@@ -9,7 +9,7 @@
 | Kildefil | `src/processes/faktura-godkjenning.bpprocess` |
 | BP-versjon | 7.4.0.11512 |
 | Sider | 2 |
-| Stages | 24 |
+| Stages | 25 |
 
 ## Data og konfigurasjon
 
@@ -80,32 +80,35 @@ flowchart TD
 1. **[Start] Start**
 2. **[Calculation] Les beløp** — `[Beløp] = [Saksdata.Beløp]`
 3. **[Action] Hent leverandørstatus** — `SAP - Leverandør` → **Hent status**(Leverandørnr=[Saksdata.Leverandørnr]) ⇒ Status→[Leverandørstatus]
-4. **[Decision] Over grense?** — Beslutning: `[Beløp] >= [Grense manuell godkjenning]`
+4. **[Decision] Leverandør sperret?** — Beslutning: `[Leverandørstatus] = "Sperret" OR [Leverandørstatus] = "Midlertidig sperret"`
    - Ja:
       5. **[Action] Send til manuell godkjenning** — `Outlook - E-post` → **Send e-post**(Til=[Godkjenner e-post], Emne="Faktura " & [Saksdata.Fakturanr] & " krever manuell godkjenning")
       6. **[End] Slutt**
    - Nei:
-      7. **[Action] Godkjenn i SAP** — `SAP - Faktura` → **Godkjenn faktura**(Fakturanr=[Saksdata.Fakturanr])
-      ↪ gå til 6. «Slutt»
+      7. **[Decision] Over grense?** — Beslutning: `[Beløp] >= [Grense manuell godkjenning]`
+         - Ja:
+            ↪ gå til 5. «Send til manuell godkjenning»
+         - Nei:
+            8. **[Action] Godkjenn i SAP** — `SAP - Faktura` → **Godkjenn faktura**(Fakturanr=[Saksdata.Fakturanr])
+            ↪ gå til 6. «Slutt»
 
 ```mermaid
 flowchart TD
   s0(["Start"])
   s1["Les beløp"]
   s2["Hent leverandørstatus"]
-  s3{"Over grense?"}
-  s4["Send til manuell godkjenning"]
-  s5["Godkjenn i SAP"]
-  s6(["Slutt"])
+  s3{"Leverandør sperret?"}
+  s4{"Over grense?"}
+  s5["Send til manuell godkjenning"]
+  s6["Godkjenn i SAP"]
+  s7(["Slutt"])
   s0 --> s1
   s1 --> s2
   s2 --> s3
-  s3 -->|Ja| s4
-  s3 -->|Nei| s5
-  s4 --> s6
-  s5 --> s6
+  s3 -->|Ja| s5
+  s3 -->|Nei| s4
+  s4 -->|Ja| s5
+  s4 -->|Nei| s6
+  s5 --> s7
+  s6 --> s7
 ```
-
-## Funn fra validator
-
-- W103 dataelement leses aldri (hentes/settes men brukes ikke): Faktura - Godkjenning / Behandle faktura / «Leverandørstatus»
