@@ -1,0 +1,7 @@
+{
+  "id": "TC04", "beskrivelse": "CR-0043: CRM feiler gir unntak i køen med lesbar årsak og ingen e-post",
+  "prosess": "Kunde - Adresseendring",
+  "saksdata": {"Kundenr": "TEST-58", "Ny adresse": "Testveien 4, 0001 Oslo", "E-post": "test@example.invalid"},
+  "stubs": {"CRM - Kunde.Oppdater adresse": {"__unntak": "Kunde ikke funnet"}},
+  "forventet": {"status": "Exception", "begrunnelse_inneholder": "CRM-oppdatering feilet: Kunde ikke funnet", "kall": ["CRM - Kunde.Oppdater adresse"], "ikke_kall": ["Outlook - E-post.Send e-post", "Outlook - E-post.Send e-post med tekst"]}
+}

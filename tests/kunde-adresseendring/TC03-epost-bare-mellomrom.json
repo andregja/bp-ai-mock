@@ -1,0 +1,6 @@
+{
+  "id": "TC03", "beskrivelse": "CR-0043: e-post med bare mellomrom regnes som tom",
+  "prosess": "Kunde - Adresseendring",
+  "saksdata": {"Kundenr": "TEST-57", "Ny adresse": "Testveien 3, 0001 Oslo", "E-post": "   "},
+  "forventet": {"status": "Completed", "kall": ["CRM - Kunde.Oppdater adresse"], "ikke_kall": ["Outlook - E-post.Send e-post", "Outlook - E-post.Send e-post med tekst"]}
+}
