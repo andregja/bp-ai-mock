@@ -2,6 +2,9 @@
 
 **Prosess:** Faktura - Godkjenning → side **Behandle faktura**
 
+> **Demo-status (2026-12-06):** steg 2–4 er gjort av AI direkte i XML på grenen `cr/CR-0042`. Bruk stegene som
+> sjekkliste i Studio. Gjenstår: steg 5 (valgfritt), kontroll av plassering på lerretet, eksport og test i DEV.
+
 1. Åpne prosessen i Studio på DEV. Importer først grenen `cr/CR-0042` (klasse A-endringene er allerede gjort).
 2. Fjern lenken **«Hent leverandørstatus» → «Over grense?»**.
 3. Legg til en **Decision** mellom dem:
