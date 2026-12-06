@@ -1,0 +1,6 @@
+{
+  "id": "TC02", "beskrivelse": "CR-0043: tom e-postadresse gir CRM-oppdatering, men ingen e-post",
+  "prosess": "Kunde - Adresseendring",
+  "saksdata": {"Kundenr": "TEST-56", "Ny adresse": "Testveien 2, 0001 Oslo", "E-post": ""},
+  "forventet": {"status": "Completed", "kall": ["CRM - Kunde.Oppdater adresse"], "ikke_kall": ["Outlook - E-post.Send e-post", "Outlook - E-post.Send e-post med tekst"]}
+}

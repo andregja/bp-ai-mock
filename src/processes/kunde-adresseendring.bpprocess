@@ -4,6 +4,9 @@
   <subsheet published="False" subsheetid="e8d78d0c-00e7-58c7-a546-2d662a497008" type="Normal">
     <name>Oppdater adresse</name>
   </subsheet>
+  <subsheet published="False" subsheetid="6b29e055-e5b9-5ffa-9cbd-c052d166f3aa" type="Normal">
+    <name>Send e-post til kunde</name>
+  </subsheet>
   <stage name="Start" stageid="cf4d9f3b-8199-5dc3-b4d5-983ec2669f26" type="Start">
     <narrative />
     <displayx>15</displayx>
@@ -154,23 +157,7 @@
     </inputs>
     <outputs />
     <resource action="Oppdater adresse" object="CRM - Kunde" />
-    <onsuccess>be25e7c5-a909-578d-9157-26d89f9200b7</onsuccess>
-  </stage>
-  <stage name="Send bekreftelse" stageid="be25e7c5-a909-578d-9157-26d89f9200b7" type="Action">
-    <subsheetid>e8d78d0c-00e7-58c7-a546-2d662a497008</subsheetid>
-    <narrative />
-    <displayx>15</displayx>
-    <displayy>15</displayy>
-    <displaywidth>60</displaywidth>
-    <displayheight>30</displayheight>
-    <font color="000000" family="Segoe UI" size="10" style="Regular" />
-    <inputs>
-      <input expr="[Saksdata.E-post]" name="Til" type="text" />
-      <input expr="&quot;Adressen din er oppdatert&quot;" name="Emne" type="text" />
-    </inputs>
-    <outputs />
-    <resource action="Send e-post" object="Outlook - E-post" />
-    <onsuccess>0a59c9e9-e6ab-5996-baa8-00f3fd1a248a</onsuccess>
+    <onsuccess>da7a1593-8451-5b21-b5b0-01a23b20efab</onsuccess>
   </stage>
   <stage name="Slutt" stageid="0a59c9e9-e6ab-5996-baa8-00f3fd1a248a" type="End">
     <subsheetid>e8d78d0c-00e7-58c7-a546-2d662a497008</subsheetid>
@@ -180,5 +167,150 @@
     <displaywidth>60</displaywidth>
     <displayheight>30</displayheight>
     <font color="000000" family="Segoe UI" size="10" style="Regular" />
+  </stage>
+  <stage name="Feil i sak" stageid="536c83f5-1b7c-536d-a613-45cce4e294d0" type="Recover">
+    <narrative />
+    <displayx>255</displayx>
+    <displayy>75</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <onsuccess>1e7788de-39eb-54f3-ad10-44032eb1d0d6</onsuccess>
+  </stage>
+  <stage name="Fortsett" stageid="1e7788de-39eb-54f3-ad10-44032eb1d0d6" type="Resume">
+    <narrative />
+    <displayx>255</displayx>
+    <displayy>135</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <onsuccess>ce7a1ded-1088-5084-918c-611461fb0b64</onsuccess>
+  </stage>
+  <stage name="Merk unntak" stageid="ce7a1ded-1088-5084-918c-611461fb0b64" type="Action">
+    <narrative />
+    <displayx>255</displayx>
+    <displayy>195</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <inputs>
+      <input expr="[Sak ID]" name="Item ID" type="text" />
+      <input expr="&quot;CRM-oppdatering feilet: &quot; &amp; ExceptionDetail()" name="Exception Reason" type="text" />
+    </inputs>
+    <outputs />
+    <resource action="Mark Exception" object="Work Queues" />
+    <onsuccess>6486482a-c51b-539f-8a2b-79f4693de4cd</onsuccess>
+  </stage>
+  <stage name="Har kunden e-post?" stageid="da7a1593-8451-5b21-b5b0-01a23b20efab" type="Decision">
+    <subsheetid>e8d78d0c-00e7-58c7-a546-2d662a497008</subsheetid>
+    <narrative />
+    <displayx>15</displayx>
+    <displayy>15</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <decision expression="Trim([Saksdata.E-post]) &lt;&gt; &quot;&quot;" />
+    <ontrue>8ff2dfb9-d25e-566f-ad65-1048a4004767</ontrue>
+    <onfalse>0a59c9e9-e6ab-5996-baa8-00f3fd1a248a</onfalse>
+  </stage>
+  <stage name="Send e-post til kunde" stageid="8ff2dfb9-d25e-566f-ad65-1048a4004767" type="SubSheet">
+    <subsheetid>e8d78d0c-00e7-58c7-a546-2d662a497008</subsheetid>
+    <narrative />
+    <displayx>135</displayx>
+    <displayy>15</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <processid>6b29e055-e5b9-5ffa-9cbd-c052d166f3aa</processid>
+    <onsuccess>0a59c9e9-e6ab-5996-baa8-00f3fd1a248a</onsuccess>
+  </stage>
+  <stage name="Start" stageid="eb701d6f-4e0b-5f9e-9de1-6d7ff613a4a6" type="Start">
+    <subsheetid>6b29e055-e5b9-5ffa-9cbd-c052d166f3aa</subsheetid>
+    <narrative />
+    <displayx>15</displayx>
+    <displayy>-105</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <onsuccess>61e41428-3820-59e6-a8af-c34366b59c9b</onsuccess>
+  </stage>
+  <stage name="Lag e-posttekst" stageid="61e41428-3820-59e6-a8af-c34366b59c9b" type="Calculation">
+    <subsheetid>6b29e055-e5b9-5ffa-9cbd-c052d166f3aa</subsheetid>
+    <narrative />
+    <displayx>15</displayx>
+    <displayy>-45</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <calculation expression="&quot;Hei,&quot; &amp; Chr(13) &amp; Chr(10) &amp; &quot;&quot; &amp; Chr(13) &amp; Chr(10) &amp; &quot;Vi har oppdatert adressen din. Ny adresse er:&quot; &amp; Chr(13) &amp; Chr(10) &amp; [Saksdata.Ny adresse] &amp; Chr(13) &amp; Chr(10) &amp; &quot;&quot; &amp; Chr(13) &amp; Chr(10) &amp; &quot;Stemmer ikke dette, ta kontakt med oss.&quot; &amp; Chr(13) &amp; Chr(10) &amp; &quot;&quot; &amp; Chr(13) &amp; Chr(10) &amp; &quot;Hilsen Kundeservice&quot;" stage="E-posttekst" />
+    <onsuccess>5fd65559-7439-5e03-b082-40e134caa76b</onsuccess>
+  </stage>
+  <stage name="Send bekreftelse" stageid="5fd65559-7439-5e03-b082-40e134caa76b" type="Action">
+    <subsheetid>6b29e055-e5b9-5ffa-9cbd-c052d166f3aa</subsheetid>
+    <narrative />
+    <displayx>15</displayx>
+    <displayy>15</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <inputs>
+      <input expr="[Saksdata.E-post]" name="Til" type="text" />
+      <input expr="&quot;Adressen din er oppdatert&quot;" name="Emne" type="text" />
+      <input expr="[E-posttekst]" name="Tekst" type="text" />
+    </inputs>
+    <outputs />
+    <resource action="Send e-post med tekst" object="Outlook - E-post" />
+    <onsuccess>5cf90a5c-3c0a-56d6-8e3f-5ab02ad694d6</onsuccess>
+  </stage>
+  <stage name="Slutt" stageid="5cf90a5c-3c0a-56d6-8e3f-5ab02ad694d6" type="End">
+    <subsheetid>6b29e055-e5b9-5ffa-9cbd-c052d166f3aa</subsheetid>
+    <narrative />
+    <displayx>15</displayx>
+    <displayy>75</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+  </stage>
+  <stage name="Feil ved e-post" stageid="6b076339-78f6-5d86-ac6e-e32c230647c7" type="Recover">
+    <subsheetid>6b29e055-e5b9-5ffa-9cbd-c052d166f3aa</subsheetid>
+    <narrative />
+    <displayx>255</displayx>
+    <displayy>-45</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <onsuccess>78ef9276-263f-588a-9048-4545010fb017</onsuccess>
+  </stage>
+  <stage name="Fortsett" stageid="78ef9276-263f-588a-9048-4545010fb017" type="Resume">
+    <subsheetid>6b29e055-e5b9-5ffa-9cbd-c052d166f3aa</subsheetid>
+    <narrative />
+    <displayx>255</displayx>
+    <displayy>15</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <onsuccess>5cf90a5c-3c0a-56d6-8e3f-5ab02ad694d6</onsuccess>
+  </stage>
+  <stage name="STUDIO: noter e-postfeil på saken" stageid="7311e1e4-e942-5d55-b2e8-50da59df243d" type="Note">
+    <subsheetid>6b29e055-e5b9-5ffa-9cbd-c052d166f3aa</subsheetid>
+    <narrative>Åpent punkt CR-0043: velg action i Work Queues som kan notere at bekreftelsen ikke ble sendt. Ikke laget av AI fordi actionen ikke kan verifiseres i repoet.</narrative>
+    <displayx>255</displayx>
+    <displayy>75</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+  </stage>
+  <stage name="E-posttekst" stageid="27c049f3-d0ed-5ebb-8a8f-1dfe120976c3" type="Data">
+    <loginhibit onsuccess="true" />
+    <narrative />
+    <displayx>-150</displayx>
+    <displayy>135</displayy>
+    <displaywidth>60</displaywidth>
+    <displayheight>30</displayheight>
+    <font color="000000" family="Segoe UI" size="10" style="Regular" />
+    <datatype>text</datatype>
+    <initialvalue />
+    <private />
+    <alwaysinit />
   </stage>
 </process>

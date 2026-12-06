@@ -370,8 +370,8 @@ def bp_eval(expr, vars_):
         py = re.sub(r"\bOR\b", " or ", py)
         py = re.sub(r"\bNOT\b", " not ", py)
         py = py.replace("ExceptionDetail()", "__exc")
-        return eval(py, {"__builtins__": {}}, {"__v": vars_.get, "True": True, "False": False,
-                                               "__exc": vars_.get("__exc", "")})
+        return eval(py, {"__builtins__": {}, "Trim": lambda x: str(x or "").strip(), "Chr": chr},
+                    {"__v": vars_.get, "True": True, "False": False, "__exc": vars_.get("__exc", "")})
     parts, buf, q = [], "", False
     for ch in expr:
         if ch == '"':
@@ -404,7 +404,17 @@ def simulate(it, case, env):
     stubs = case.get("stubs", {})
 
     def run_page(page):
-        cur = next(s for s in it.page_stages(page) if s.type == "Start")
+        # Recover gjelder hele siden: feil på siden fanges her, ellers sendes den videre til kallende side
+        try:
+            run_from(next(s for s in it.page_stages(page) if s.type == "Start"))
+        except BPException as e:
+            rec = next((s for s in it.page_stages(page) if s.type == "Recover"), None)
+            if rec is None:
+                raise
+            v["__exc"] = str(e)
+            run_from(rec)
+
+    def run_from(cur):
         for _ in range(500):
             t = cur.type
             if t == "End":
@@ -433,6 +443,8 @@ def simulate(it, case, env):
                 else:
                     calls.append(key)
                     outs = stubs.get(key, {})
+                    if "__unntak" in outs:  # stub som simulerer at objektet kaster unntak
+                        raise BPException(outs["__unntak"])
                 for n, target in cur.outputs:
                     if n in outs:
                         v[target] = outs[n]
@@ -459,6 +471,8 @@ def test():
         exp, problems = case["forventet"], []
         if exp.get("status") and r["status"] != exp["status"]:
             problems.append(f"status {r['status']} ≠ forventet {exp['status']}")
+        if exp.get("begrunnelse_inneholder") and exp["begrunnelse_inneholder"] not in (r.get("reason") or ""):
+            problems.append(f"begrunnelse «{r.get('reason')}» mangler «{exp['begrunnelse_inneholder']}»")
         for c in exp.get("kall", []):
             if c not in r["kall"]:
                 problems.append(f"forventet kall til {c}")
